@@ -23,7 +23,7 @@ The DIO input on the RoboRio has three pins that match these.
 Notice that there is a 1k Ohm resistor `--(:::)--` plugged in between the signal and ground wires.
 
 It's basically a simplified version of the right side of this wiring diagram:
-https://user-images.githubusercontent.com/46498319/52888881-4b1f9e80-3132-11e9-90c8-357520451b2a.png
+![LIDAR Wiring Diagram](https://user-images.githubusercontent.com/46498319/52888881-4b1f9e80-3132-11e9-90c8-357520451b2a.png)
 
 ### Code
 ```java
