@@ -1,14 +1,29 @@
-The specific wiki that helped us with our coding issues was:  
+The specification manual for this hardware is:  
+http://static.garmin.com/pumac/LIDAR_Lite_v3_Operation_Manual_and_Technical_Specifications.pdf  
+See p. 4 "Mode Control Pin" section for background on explaining the code and modified wiring.  
+Ignore the wiring diagrams on p.3 unless you know what you're doing.  
+The wire colors and functions on p.2 are relevant, but unnecessary for understanding the sensor.
+
+The electrical pinout specification for the NI roboRIO is:  
+http://www.ni.com/pdf/manuals/374474a.pdf
+
+The WPILibJ programming documentation of the Counter class:  
+http://first.wpi.edu/FRC/roborio/release/docs/java/edu/wpi/first/wpilibj/Counter.html
+
+The FIRST WPILib  documentation of using counters:  
+http://first.wpi.edu/FRC/roborio/release/docs/java/edu/wpi/first/wpilibj/Counter.html
+
+The specific wiki that helped us with our issues was:  
 https://github.com/GirlsOfSteelRobotics/Docs/wiki/LIDAR-Lite-Distance-Sensor
 
-The LIDAR Lite is supposed to be used with I2C or PWM, but they somehow figured out a way to use it with DIO.  
-This is just a summary.
+The LIDAR Lite is supposed to be used with I2C or PWM, but there is a way to use it with DIO.  
+This is just a summary of our journey with the laser sensor.
 
 ### Wiring (DIO)
-There's only three wires you need to worry about:
+There's only three wires on the LIDAR you need to worry about:
 - Black (Ground)
 - Red (5+ V Power)
-- Yellow (Mode/Signal)
+- Yellow (Mode/Signal) (White on 3-pin cables)
 
 The DIO input on the RoboRio has three pins that match these.
 
@@ -20,7 +35,8 @@ The DIO input on the RoboRio has three pins that match these.
   |     |         |
 | = = DIO Port = = = |
 ```
-Notice that there is a 1k Ohm resistor `--(:::)--` plugged in between the signal and ground wires.
+Notice that there is a 1k Ohm resistor `--(:::)--` plugged in between the signal and ground wires.  
+Keep in mind that the wire order has been changed to allow for easier imaging. The actual order of the wires on the DIO port, from edge to center, is: Ground (black), Power (red), and Signal (white).
 
 It's basically a simplified version of the right side of this wiring diagram:
 ![LIDAR Wiring Diagram](https://user-images.githubusercontent.com/46498319/52888881-4b1f9e80-3132-11e9-90c8-357520451b2a.png)
@@ -41,7 +57,7 @@ public class LIDARSensor {
      * for cm: 100000, for in: 39400 (from our testing)
     */
 
-    public void LIDARSensor() {
+    public void LIDARSensorInit() {
         counter = new Counter(0);
         counter.setMaxPeriod(1.0);
         counter.setSemiPeriodMode(true);
@@ -56,3 +72,4 @@ public class LIDARSensor {
     }
 }
 ```
+
