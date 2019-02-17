@@ -1,6 +1,6 @@
 The specification manual for this hardware is:  
 http://static.garmin.com/pumac/LIDAR_Lite_v3_Operation_Manual_and_Technical_Specifications.pdf  
-See p. 4 "Mode Control Pin" section for background on explaining the code and modified wiring.  
+See p. 4 "Mode Control Pin" section for background on explaining the code and modified wiring. Pay close attention to the 10 µs per cm and termination resistance paragraph in the pdf. This will help you understand `getPeriod()` and the wiring shown below, respectively.  
 Ignore the wiring diagrams on p.3 unless you know what you're doing.  
 The wire colors and functions on p.2 are relevant, but unnecessary for understanding the sensor.
 
