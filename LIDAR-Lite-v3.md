@@ -13,8 +13,8 @@ http://first.wpi.edu/FRC/roborio/release/docs/java/edu/wpi/first/wpilibj/Counter
 The FIRST WPILib  documentation of using counters:  
 http://first.wpi.edu/FRC/roborio/release/docs/java/edu/wpi/first/wpilibj/Counter.html
 
-The specific wiki that helped us with our issues was:  
-https://github.com/GirlsOfSteelRobotics/Docs/wiki/LIDAR-Lite-Distance-Sensor
+**The specific wiki that helped us with our issues was: 👍 👍 👍 👍 👍 😄 🌵   
+https://github.com/GirlsOfSteelRobotics/Docs/wiki/LIDAR-Lite-Distance-Sensor**
 
 The LIDAR Lite is supposed to be used with I2C or PWM, but it is recommended the sensor be used with DIO, because the sensor is more like a digital sensor and not an analog sensor. **Plus,** PWM is a type of digital.  
 This is just a summary of our journey with the laser sensor.
